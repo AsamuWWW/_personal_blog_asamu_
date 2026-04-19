@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="normal" data-motion="lite">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asamu Journal | 信任优先阅读原型</title>
+  <meta name="description" content="一个面向高打断阅读场景的信任优先博客首页原型。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body data-page="home">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar shell">
+    <div class="brand">
+      <span class="brand-kicker">Asamu Journal</span>
+      <strong>Trust-First Magazine Shell</strong>
+    </div>
+
+    <div class="controls" aria-label="显示与动效设置">
+      <fieldset class="toggle-group" aria-label="视觉风格">
+        <legend>视觉</legend>
+        <button type="button" class="seg-btn is-active" data-toggle="theme" data-value="normal">Normal</button>
+        <button type="button" class="seg-btn" data-toggle="theme" data-value="calm">Calm</button>
+      </fieldset>
+
+      <fieldset class="toggle-group" aria-label="动效模式">
+        <legend>动效</legend>
+        <button type="button" class="seg-btn is-active" data-toggle="motion" data-value="lite">轻动效</button>
+        <button type="button" class="seg-btn" data-toggle="motion" data-value="static">全静态</button>
+      </fieldset>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero panel reveal" aria-labelledby="hero-title">
+      <p class="eyebrow">为高打断阅读设计</p>
+      <h1 id="hero-title">在碎片时间里，也能稳稳续上阅读节奏</h1>
+      <p class="hero-copy">
+        先建立信任，再提供沉浸。这个首页原型优先确保隐私可见、来源可核验、动效可控，
+        为后续“10 秒续读”链路打下稳定基线。
+      </p>
+      <div class="hero-cta-row">
+        <a href="#trust-cards" class="primary-cta">查看信任承诺</a>
+        <a href="article.html" class="primary-cta secondary-cta">进入正文阅读页</a>
+        <span class="micro-note">M3: 降级护栏监测 + 自动静态化 + 5 分钟重试恢复</span>
+      </div>
+    </section>
+
+    <section id="home-resume" class="resume-bar panel reveal" aria-live="polite" hidden>
+      <p class="resume-kicker">继续阅读</p>
+      <div class="resume-content">
+        <div>
+          <h2 id="resume-home-title">发现上次阅读记录</h2>
+          <p id="resume-home-recap" class="resume-recap">30 秒回顾将根据你上次离开章节自动生成。</p>
+        </div>
+        <a id="resume-home-link" class="primary-cta" href="article.html?resume=1">继续阅读</a>
+      </div>
+    </section>
+
+    <section id="trust-cards" class="trust-grid" aria-label="信任信息四联卡">
+      <article class="trust-card reveal" style="--stagger: 80ms;">
+        <h2>隐私说明</h2>
+        <p>只记录匿名事件用于体验改进，不采集姓名、手机号、邮箱等个人身份信息。</p>
+        <p class="badge-line"><span class="badge">PII: Disabled</span></p>
+      </article>
+
+      <article class="trust-card reveal" style="--stagger: 160ms;">
+        <h2>无追踪声明</h2>
+        <p>不接入第三方跨站追踪脚本。仅本地偏好持久化（主题与动效设置）。</p>
+        <p class="badge-line"><span class="badge">Cross-site Tracking: Off</span></p>
+      </article>
+
+      <article class="trust-card reveal" style="--stagger: 240ms;">
+        <h2>来源透明</h2>
+        <p>每篇文章附带更新日期、引用来源和校注状态，读者可一键展开核验。</p>
+        <button type="button" id="source-toggle" class="inline-link" aria-expanded="false" aria-controls="source-panel">展开来源示例</button>
+      </article>
+
+      <article class="trust-card reveal" style="--stagger: 320ms;">
+        <h2>加载状态</h2>
+        <p>页面进入可交互后会显示稳定状态；若性能抖动，会在后续版本自动降级为静态模式。</p>
+        <p id="load-state" class="status-pill" role="status" aria-live="polite">
+          <span class="dot"></span>
+          <span class="status-text">正在检测页面稳定性...</span>
+        </p>
+      </article>
+    </section>
+
+    <aside id="source-panel" class="source-panel panel" hidden>
+      <h3>来源透明示例</h3>
+      <ul>
+        <li>引用 01: Web Vitals 指标定义（LCP / INP）</li>
+        <li>引用 02: 动效可达性规范（prefers-reduced-motion）</li>
+        <li>引用 03: 隐私采集最小化策略与留存规则</li>
+      </ul>
+      <p class="micro-note">发布版将替换为真实文章级来源清单。</p>
+    </aside>
+
+    <section id="analytics-dashboard" class="analytics-board panel" aria-labelledby="analytics-title">
+      <div class="board-head">
+        <p class="eyebrow">M4 Pilot Dashboard</p>
+        <h2 id="analytics-title">7 天小流量试点看板</h2>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="metric-card" aria-labelledby="risk-title">
+          <h3 id="risk-title">风险看板</h3>
+          <ul class="metric-list">
+            <li><span>自动降级次数</span><strong id="risk-degrade-count">0</strong></li>
+            <li><span>恢复成功率</span><strong id="risk-restore-rate">0%</strong></li>
+            <li><span>中断记录数</span><strong id="risk-interrupt-count">0</strong></li>
+            <li><span>风险等级</span><strong id="risk-level">Low</strong></li>
+          </ul>
+        </article>
+
+        <article class="metric-card" aria-labelledby="funnel-title">
+          <h3 id="funnel-title">飞轮漏斗（到站 -> 续读 -> 预约）</h3>
+          <ul class="metric-list">
+            <li><span>到站会话</span><strong id="funnel-landing">0</strong></li>
+            <li><span>续读会话</span><strong id="funnel-resume">0</strong></li>
+            <li><span>预约会话</span><strong id="funnel-reminder">0</strong></li>
+            <li><span>续读转化率</span><strong id="funnel-resume-rate">0%</strong></li>
+            <li><span>预约转化率</span><strong id="funnel-reminder-rate">0%</strong></li>
+          </ul>
+        </article>
+
+        <article class="metric-card metric-card-wide" aria-labelledby="decision-title">
+          <h3 id="decision-title">Go / Pivot / Kill 决策</h3>
+          <p class="decision-badge" id="pilot-decision">KILL</p>
+          <p class="decision-note" id="pilot-decision-note">等待 7 天窗口内有效样本。</p>
+          <p class="decision-window" id="pilot-window">统计窗口：最近 7 天</p>
+
+          <div class="board-actions">
+            <button type="button" class="secondary-btn" id="seed-pilot-data">生成 7 天模拟数据</button>
+            <button type="button" class="secondary-btn" id="reset-pilot-data">清空试点数据</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

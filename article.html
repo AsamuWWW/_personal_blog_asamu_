@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="normal" data-motion="lite">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asamu Journal | 第 1 期：断拍之后如何续拍</title>
+  <meta name="description" content="M2 原型正文页：章节目录、阅读进度和续读恢复联动演示。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body data-page="article" data-article-id="pulse-reader-001" data-article-title="第 1 期：断拍之后如何续拍">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar shell">
+    <div class="brand">
+      <span class="brand-kicker">Asamu Journal</span>
+      <strong>Pulse Reader Article</strong>
+    </div>
+
+    <div class="controls" aria-label="显示与动效设置">
+      <fieldset class="toggle-group" aria-label="视觉风格">
+        <legend>视觉</legend>
+        <button type="button" class="seg-btn is-active" data-toggle="theme" data-value="normal">Normal</button>
+        <button type="button" class="seg-btn" data-toggle="theme" data-value="calm">Calm</button>
+      </fieldset>
+
+      <fieldset class="toggle-group" aria-label="动效模式">
+        <legend>动效</legend>
+        <button type="button" class="seg-btn is-active" data-toggle="motion" data-value="lite">轻动效</button>
+        <button type="button" class="seg-btn" data-toggle="motion" data-value="static">全静态</button>
+      </fieldset>
+    </div>
+  </header>
+
+  <main class="shell reader-shell">
+    <section class="hero panel reveal" aria-labelledby="reader-hero-title">
+      <p class="eyebrow">连载主线 / 第 1 期</p>
+      <h1 id="reader-hero-title">项目开发流程与产品介绍：打造信任优先的阅读体验</h1>
+      <p class="hero-copy">
+        本文详细介绍 Asamu Journal 项目的开发历程、核心理念以及产品功能，展示如何通过系统化方法构建可持续的博客原型。
+      </p>
+      <div class="hero-cta-row">
+        <a href="index.html" class="primary-cta secondary-cta">返回首页</a>
+        <span class="micro-note" id="save-hint">阅读中会自动保存进度。</span>
+      </div>
+    </section>
+
+    <section id="article-resume-top" class="resume-bar panel reveal" aria-live="polite" hidden>
+      <p class="resume-kicker">继续阅读</p>
+      <div class="resume-content">
+        <div>
+          <h2 id="resume-article-title">检测到你上次的阅读位置</h2>
+          <p id="resume-article-recap" class="resume-recap">30 秒回顾将根据章节自动生成。</p>
+        </div>
+        <button id="resume-article-btn" type="button" class="primary-cta">回到上次位置</button>
+      </div>
+    </section>
+
+    <div class="reader-layout">
+      <aside class="reader-nav panel" aria-label="章节目录与进度">
+        <h2>阅读进度</h2>
+        <div class="progress-track" aria-hidden="true">
+          <span id="read-progress-fill" class="progress-fill"></span>
+        </div>
+        <p id="read-progress-label" class="progress-label">0%</p>
+
+        <nav class="toc" aria-label="文章目录">
+          <a class="toc-link is-active" href="#chapter-1" data-toc-link="chapter-1">01 项目背景</a>
+          <a class="toc-link" href="#chapter-2" data-toc-link="chapter-2">02 开发流程</a>
+          <a class="toc-link" href="#chapter-3" data-toc-link="chapter-3">03 产品介绍</a>
+          <a class="toc-link" href="#chapter-4" data-toc-link="chapter-4">04 技术实现</a>
+          <a class="toc-link" href="#chapter-5" data-toc-link="chapter-5">05 未来展望</a>
+        </nav>
+      </aside>
+
+      <article class="reader-article panel" aria-label="正文内容">
+        <section id="chapter-1" class="chapter" data-chapter-id="chapter-1" data-recap="Asamu Journal 面向高打断阅读场景，优先建立信任，提供沉浸式体验。">
+          <h2>01 项目背景</h2>
+          <p>Asamu Journal 是一个面向高频打断阅读场景的信任优先博客原型。项目目标是为技术与创意读者提供高质量内容组织、强互动探索和视觉叙事动画，同时保持可维护性和可持续创作。</p>
+          <p>核心理念是：在碎片时间阅读中，先建立信任，再提供沉浸。博客优先确保隐私可见、来源可核验、动效可控，为后续阅读链路打下稳定基线。</p>
+          <p>用户场景聚焦于工作中频繁被打断的读者，他们希望在短暂时间内获得有价值的阅读体验，而非被复杂界面或不可控动效干扰。</p>
+        </section>
+
+        <section id="chapter-2" class="chapter" data-chapter-id="chapter-2" data-recap="开发流程采用 BMad 系统进行设计思维、PRD 生成和原型开发。">
+          <h2>02 开发流程</h2>
+          <p>项目开发采用系统化方法，首先通过 BMad 系统的设计思维模块进行用户共情和需求分析。2026年4月19日的设计思维会议聚焦于理解用户痛点：工作中的碎片时间阅读、频繁中断导致的续读困难。</p>
+          <p>基于会议输出，生成 PRD-Lite 文档，定义核心目标：建立可持续回访的最小闭环，包括首访信任建立、中断后快速续读和形成追更承诺。约束条件为纯静态部署，无后端依赖。</p>
+          <p>原型开发阶段实现首页信任承诺展示和文章页续读功能，使用 HTML、CSS 和 JavaScript 构建，确保性能指标达标：LCP ≤ 2.5秒，续读恢复成功率 ≥ 85%。</p>
+        </section>
+
+        <section id="chapter-3" class="chapter" data-chapter-id="chapter-3" data-recap="产品包括首页信任展示和文章页续读机制，支持进度保存和快速恢复。">
+          <h2>03 产品介绍</h2>
+          <p>Asamu Journal V1 包含两个核心页面：首页和文章页。首页优先展示信任承诺，包括隐私说明、无追踪声明、加载稳定性、内容来源透明，以及可控的视觉风格和动效模式。</p>
+          <p>文章页实现续读机制，通过本地状态持久化记录阅读进度。用户离开后返回，可一键恢复到上次位置，结合30秒回顾帮助重建上下文。</p>
+          <p>产品强调用户控制：读者可切换视觉主题（Normal/Calm）和动效模式（轻动效/全静态），确保在高压力环境下仍能稳定阅读。</p>
+        </section>
+
+        <section id="chapter-4" class="chapter" data-chapter-id="chapter-4" data-recap="技术实现基于静态站点，使用 JavaScript 管理状态，无需后端支持。">
+          <h2>04 技术实现</h2>
+          <p>项目采用纯静态架构，部署于 GitHub Pages，无后端依赖。核心技术栈包括 HTML5、CSS3 和原生 JavaScript，确保轻量和高性能。</p>
+          <p>续读功能通过 localStorage 实现状态持久化，记录文章ID、章节ID、滚动百分比和保存时间。页面使用 Intersection Observer 监测章节变化，联动更新目录高亮和进度条。</p>
+          <p>动效系统支持降级：在性能压力下自动切换到静态模式，并定期尝试恢复轻动效。样式采用响应式设计，确保在不同设备上的一致体验。</p>
+        </section>
+
+        <section id="chapter-5" class="chapter" data-chapter-id="chapter-5" data-recap="未来将扩展功能模块，增强互动性和内容管理能力。">
+          <h2>05 未来展望</h2>
+          <p>后续版本计划扩展功能模块，包括更丰富的互动元素、内容管理系统和分析工具。M3 阶段将完善护栏机制，确保在各种环境下稳定运行。</p>
+          <p>产品目标是形成可持续的阅读生态，让读者在碎片时间中获得高质量的阅读体验，并建立对内容的持续关注。</p>
+          <p>通过迭代优化，Asamu Journal 将成为技术博客领域的标杆，证明静态站点也能提供复杂、可靠的用户体验。</p>
+          <div class="chapter-cta-row">
+            <button type="button" id="reminder-btn" class="primary-cta">关注项目更新</button>
+            <span id="reminder-status" class="micro-note">点击后将记录关注状态。</span>
+          </div>
+        </section>
+
+        <section id="article-resume-inline" class="resume-bar panel" aria-live="polite" hidden>
+          <p class="resume-kicker">离开前提示</p>
+          <div class="resume-content">
+            <div>
+              <h2 id="resume-inline-title">我们会记住你读到的位置</h2>
+              <p id="resume-inline-recap" class="resume-recap">下次回来可一键恢复到当前章节。</p>
+            </div>
+            <a class="primary-cta" href="index.html">返回首页并查看回访入口</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
